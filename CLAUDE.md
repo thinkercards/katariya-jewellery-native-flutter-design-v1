@@ -16,6 +16,45 @@ Build artifacts:
 - iOS: `flutter run -d ios` (requires Mac + Xcode)
 - Web: `flutter run -d chrome`
 
+## GitHub Actions
+
+**Automated APK builds via GitHub Actions.**
+
+### Development Builds (Every Push)
+
+Pushes to `master` automatically trigger APK build:
+1. Go to Actions tab: https://github.com/thinkercards/katariya-jewellery-native-flutter-design-v1/actions
+2. Click latest "Build Android APK" workflow run
+3. Wait for "Build" job to complete (~20 minutes first run)
+4. Download "katariya-jewellery-release" artifact
+5. Install: `adb install path/to/apk`
+
+Artifacts expire after 30 days.
+
+### Release Builds (Version Tags)
+
+Create a release by pushing a version tag:
+
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+GitHub Actions automatically:
+1. Builds APK (same as development build)
+2. Creates GitHub Release with APK attached
+3. Makes release visible at: https://github.com/thinkercards/katariya-jewellery-native-flutter-design-v1/releases
+
+Release artifacts do not expire and are permanent.
+
+**Naming convention:** Use semantic versioning (v1.0.0, v1.1.0, v2.0.0-beta)
+
+### Troubleshooting
+
+- **Build fails:** Click workflow run → click "Build" job → scroll to failed step → view logs for error
+- **Artifact missing:** Check if APK build step succeeded; if failed, fix build errors
+- **Release not created:** Verify tag matches pattern `v*` (e.g., v1.0.0); tags like release-1.0 won't trigger release job
+
 ## Architecture
 
 **State Management:** `ShopController` (InheritedNotifier + ChangeNotifier)
